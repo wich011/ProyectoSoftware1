@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Sistema de Gestión de Tareas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Sistema de Gestión de Tareas</h1>
+            <p>Proyecto Software Engineering I</p>
+        </header>
+
+        <!-- Estadísticas -->
+        <div class="stats" id="stats">
+            <div class="stat-card">
+                <h3 id="totalTasks">0</h3>
+                <p>Total</p>
+            </div>
+            <div class="stat-card pending">
+                <h3 id="pendingTasks">0</h3>
+                <p>Pendientes</p>
+            </div>
+            <div class="stat-card progress">
+                <h3 id="inProgressTasks">0</h3>
+                <p>En Progreso</p>
+            </div>
+            <div class="stat-card completed">
+                <h3 id="completedTasks">0</h3>
+                <p>Completadas</p>
+            </div>
+        </div>
+
+        <!-- Formulario -->
+        <div class="form-container">
+            <h2>Crear Nueva Tarea</h2>
+            <form id="taskForm">
+                <input type="text" id="taskTitle" placeholder="Título de la tarea *" required>
+                <textarea id="taskDescription" placeholder="Descripción (opcional)" rows="3"></textarea>
+                
+                <div class="form-row">
+                    <select id="taskPriority">
+                        <option value="low">Baja Prioridad</option>
+                        <option value="medium" selected>Media Prioridad</option>
+                        <option value="high">Alta Prioridad</option>
+                    </select>
+                    
+                    <select id="taskStatus">
+                        <option value="pending" selected>Pendiente</option>
+                        <option value="in-progress">En Progreso</option>
+                        <option value="completed">Completada</option>
+                    </select>
+                </div>
+
+                <input type="date" id="taskDueDate">
+                
+                <button type="submit" class="btn-primary">✨ Crear Tarea</button>
+            </form>
+        </div>
+
+        <!-- Lista de tareas -->
+        <div class="tasks-container">
+            <h2>Mis Tareas</h2>
+            <div id="taskList"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
